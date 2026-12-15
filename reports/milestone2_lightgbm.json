@@ -1,0 +1,125 @@
+{
+  "protocol": "last-28-days holdout, one-step-ahead, identical rows to milestone 1",
+  "test_start": "2011-11-12",
+  "test_end": "2011-12-09",
+  "test_rows": 1400,
+  "validation_objective_choice": {
+    "candidates": {
+      "regression": {
+        "MAE": 62.864,
+        "RMSE": 181.665,
+        "WAPE_pct": 110.63,
+        "MAPE_nonzero_pct": 500.0,
+        "bias_units_per_day": -14.046
+      },
+      "tweedie": {
+        "MAE": 52.961,
+        "RMSE": 177.003,
+        "WAPE_pct": 93.2,
+        "MAPE_nonzero_pct": 414.23,
+        "bias_units_per_day": -0.962
+      },
+      "poisson": {
+        "MAE": 56.644,
+        "RMSE": 177.448,
+        "WAPE_pct": 99.68,
+        "MAPE_nonzero_pct": 464.28,
+        "bias_units_per_day": -7.465
+      }
+    },
+    "chosen": "tweedie"
+  },
+  "lightgbm_holdout": {
+    "MAE": 49.23,
+    "RMSE": 126.591,
+    "WAPE_pct": 82.63,
+    "MAPE_nonzero_pct": 363.25,
+    "bias_units_per_day": -3.862
+  },
+  "baselines_same_rows": {
+    "ma_7": {
+      "MAE": 55.981,
+      "RMSE": 127.509,
+      "WAPE_pct": 93.97,
+      "MAPE_nonzero_pct": 299.95,
+      "bias_units_per_day": -2.313
+    },
+    "ma_28": {
+      "MAE": 54.442,
+      "RMSE": 124.653,
+      "WAPE_pct": 91.38,
+      "MAPE_nonzero_pct": 304.63,
+      "bias_units_per_day": -2.522
+    },
+    "es_03": {
+      "MAE": 57.631,
+      "RMSE": 133.536,
+      "WAPE_pct": 96.74,
+      "MAPE_nonzero_pct": 288.55,
+      "bias_units_per_day": -1.797
+    },
+    "seasonal_naive_7": {
+      "MAE": 58.103,
+      "RMSE": 149.958,
+      "WAPE_pct": 97.53,
+      "MAPE_nonzero_pct": 330.54,
+      "bias_units_per_day": -3.657
+    }
+  },
+  "best_baseline": "ma_28",
+  "wape_improvement_vs_best_baseline_pp": 8.75,
+  "feature_importance_splits": [
+    [
+      "sku",
+      3412
+    ],
+    [
+      "roll_mean_7",
+      1948
+    ],
+    [
+      "lag_28",
+      1510
+    ],
+    [
+      "roll_mean_28",
+      1486
+    ],
+    [
+      "lag_14",
+      1441
+    ],
+    [
+      "lag_7",
+      1396
+    ],
+    [
+      "lag_1",
+      1354
+    ],
+    [
+      "month",
+      1302
+    ],
+    [
+      "roll_std_28",
+      1262
+    ],
+    [
+      "roll_max_28",
+      1078
+    ],
+    [
+      "dow",
+      989
+    ],
+    [
+      "days_since_sale",
+      805
+    ],
+    [
+      "is_weekend",
+      17
+    ]
+  ]
+}
