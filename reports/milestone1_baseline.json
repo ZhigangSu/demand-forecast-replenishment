@@ -1,0 +1,55 @@
+{
+  "data": {
+    "raw_rows": 1067371,
+    "cancelled_rows": 19494,
+    "clean_rows": 1035621,
+    "date_min": "2009-12-01",
+    "date_max": "2011-12-09",
+    "distinct_skus": 4704,
+    "top_n_skus": 50,
+    "panel_days": 739,
+    "zero_demand_share_pct": 30.13,
+    "test_start": "2011-11-12",
+    "test_end": "2011-12-09",
+    "test_rows": 1400,
+    "mean_daily_demand_top50": 53.95
+  },
+  "baselines_last28d_one_step_ahead": {
+    "naive": {
+      "MAE": 69.387,
+      "RMSE": 174.687,
+      "WAPE_pct": 116.47,
+      "MAPE_nonzero_pct": 311.19,
+      "bias_units_per_day": -1.576
+    },
+    "seasonal_naive_7": {
+      "MAE": 58.103,
+      "RMSE": 149.958,
+      "WAPE_pct": 97.53,
+      "MAPE_nonzero_pct": 330.54,
+      "bias_units_per_day": -3.657
+    },
+    "ma_7": {
+      "MAE": 55.981,
+      "RMSE": 127.509,
+      "WAPE_pct": 93.97,
+      "MAPE_nonzero_pct": 299.95,
+      "bias_units_per_day": -2.313
+    },
+    "ma_28": {
+      "MAE": 54.442,
+      "RMSE": 124.653,
+      "WAPE_pct": 91.38,
+      "MAPE_nonzero_pct": 304.63,
+      "bias_units_per_day": -2.522
+    },
+    "es_03": {
+      "MAE": 57.631,
+      "RMSE": 133.536,
+      "WAPE_pct": 96.74,
+      "MAPE_nonzero_pct": 288.55,
+      "bias_units_per_day": -1.797
+    }
+  },
+  "best_baseline": "ma_28"
+}
