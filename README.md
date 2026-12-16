@@ -38,7 +38,16 @@ CPIM/CSCP certified, B.S. Computer Science (AI concentration).
       is the next thing to investigate, not tune away. See
       `reports/milestone3_replenishment_v2.md` (v1 kept for comparison in
       `reports/milestone3_replenishment.md`).
-- [ ] **Milestone 4 — Demo**: Streamlit dashboard, deployed.
+- [x] **Milestone 4 — Demo**: Streamlit dashboard (`app/streamlit_app.py`),
+      three tabs — overview with the honest headline, per-SKU holdout
+      forecast comparison, and an interactive replenishment simulator
+      (service level 90/95/99% × lead time 3/7/14 days; each lead time's
+      direct model retrained offline with the matching label, not scaled
+      from the 7-day model). All inputs are precomputed into `app/data/`
+      by `app/precompute.py`, so the page opens instantly and never
+      retrains; lead-time-7 results reproduce the milestone-3 v2 report
+      exactly. Deployment to Streamlit Community Cloud is pending the
+      author's GitHub authorisation (steps below).
 
 ## Data
 
@@ -56,7 +65,31 @@ python src/baseline.py
 python src/model.py
 python src/replenishment.py      # v1 (flawed x7 ordering, kept for comparison)
 python src/replenishment_v2.py   # v2 (direct lead-time demand forecast)
+python app/precompute.py         # rebuild the demo's precomputed inputs
 ```
+
+## Demo
+
+```bash
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+The demo reads only the small precomputed files in `app/data/`
+(holdout forecasts, simulation inputs for lead times 3/7/14, SKU labels),
+so it runs without the raw dataset and without retraining anything.
+
+**Deploying to Streamlit Community Cloud** (free; the repo owner does
+this once, it needs their GitHub authorisation):
+
+1. Push this repo to GitHub (including `app/data/`).
+2. Go to [share.streamlit.io](https://share.streamlit.io), sign in with
+   GitHub, and authorise Streamlit to read the repository.
+3. Click **Create app**, pick this repository and branch `main`, set the
+   main file path to `app/streamlit_app.py`, and deploy. Dependencies
+   come from `requirements.txt`; no secrets are needed.
+4. The app gets a public `*.streamlit.app` URL to put on a résumé; every
+   later push to `main` redeploys it automatically.
 
 ## Key design choices
 
