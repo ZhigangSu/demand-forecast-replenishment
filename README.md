@@ -21,9 +21,23 @@ CPIM/CSCP certified, B.S. Computer Science (AI concentration).
       the holdout (tweedie), holdout scored once: **WAPE 82.63% vs 91.38%**
       for the best baseline (28-day moving average), same rows, same
       one-step-ahead protocol. See `reports/milestone2_lightgbm.md`.
-- [ ] **Milestone 3 — Replenishment layer**: forecast error → safety stock at
-      90/95/99% service levels, reorder point, inventory simulation
-      (stockout rate, average inventory, total cost): moving average vs ML vs perfect forecast.
+- [x] **Milestone 3 — Replenishment layer (v2, corrected ordering logic)**:
+      daily-review order-up-to simulation over the last 180 days (assumed
+      7-day lead time, 90/95/99% service levels). v1 scaled a one-day
+      forecast ×7 into the target level, amplifying single-day spikes into
+      orders and ratcheting inventory up (+50–87% vs MA28) — that pile-up
+      was mostly an ordering-design artefact, not a forecast failure:
+      forecasting and ordering are separate layers, and ordering must be
+      driven by lead-time demand, not a single day. v2 forecasts lead-time
+      demand directly (LightGBM direct multi-horizon: label = next-7-days
+      sum, same parameters; MA28 = 7 × 28-day mean) with safety stock
+      z·σ_e on the 7-day-sum error basis (no √7). Honest v2 result: the
+      inventory gap shrinks to +9.5–22.0% vs MA28 for +0.2–1.5pp fill rate,
+      but AI still does not save inventory — the direct model over-forecasts
+      in the simulation period (lead-time WAPE 63.56% vs MA28 53.79%), which
+      is the next thing to investigate, not tune away. See
+      `reports/milestone3_replenishment_v2.md` (v1 kept for comparison in
+      `reports/milestone3_replenishment.md`).
 - [ ] **Milestone 4 — Demo**: Streamlit dashboard, deployed.
 
 ## Data
@@ -40,6 +54,8 @@ pip install -r requirements.txt
 # download online_retail_II.xlsx from UCI into data/
 python src/baseline.py
 python src/model.py
+python src/replenishment.py      # v1 (flawed x7 ordering, kept for comparison)
+python src/replenishment_v2.py   # v2 (direct lead-time demand forecast)
 ```
 
 ## Key design choices

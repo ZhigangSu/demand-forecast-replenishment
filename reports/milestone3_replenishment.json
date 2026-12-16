@@ -1,0 +1,97 @@
+{
+  "sim_start": "2011-06-13",
+  "sim_end": "2011-12-09",
+  "sim_days": 180,
+  "sigma_window": "2011-04-18 to 2011-06-12",
+  "lead_time_days_assumed": 7,
+  "policy": "daily review order-up-to; target = 7*one-step forecast + z*sigma_e*sqrt(7)",
+  "wape_in_sim_period_pct": {
+    "ma_28": 100.09,
+    "lgbm": 92.84
+  },
+  "mean_sigma_e": {
+    "ma_28": 101.7,
+    "lgbm": 96.0
+  },
+  "forecast_diagnostics_sim_period": {
+    "ma_28": {
+      "forecast_mean": 51.8,
+      "actual_mean": 52.9,
+      "bias_actual_minus_forecast": 1.0,
+      "target_mean_at_90": 708.0,
+      "target_daily_change_std_at_90": 46.0
+    },
+    "lgbm": {
+      "forecast_mean": 55.6,
+      "actual_mean": 52.9,
+      "bias_actual_minus_forecast": -2.8,
+      "target_mean_at_90": 715.0,
+      "target_daily_change_std_at_90": 356.0
+    }
+  },
+  "results": {
+    "ma_28@90": {
+      "fill_rate_pct": 84.34,
+      "avg_on_hand_per_sku_day": 371.0,
+      "stockout_sku_days": 611,
+      "stockout_share_pct": 6.79,
+      "ending_inventory_total": 18385.0,
+      "total_demand": 475767,
+      "lost_sales_units": 74483
+    },
+    "ma_28@95": {
+      "fill_rate_pct": 87.28,
+      "avg_on_hand_per_sku_day": 456.8,
+      "stockout_sku_days": 463,
+      "stockout_share_pct": 5.14,
+      "ending_inventory_total": 22297.0,
+      "total_demand": 475767,
+      "lost_sales_units": 60515
+    },
+    "ma_28@99": {
+      "fill_rate_pct": 91.16,
+      "avg_on_hand_per_sku_day": 624.1,
+      "stockout_sku_days": 274,
+      "stockout_share_pct": 3.04,
+      "ending_inventory_total": 30594.0,
+      "total_demand": 475767,
+      "lost_sales_units": 42076
+    },
+    "lgbm@90": {
+      "fill_rate_pct": 89.19,
+      "avg_on_hand_per_sku_day": 692.2,
+      "stockout_sku_days": 369,
+      "stockout_share_pct": 4.1,
+      "ending_inventory_total": 45906.0,
+      "total_demand": 475767,
+      "lost_sales_units": 51428
+    },
+    "lgbm@95": {
+      "fill_rate_pct": 91.03,
+      "avg_on_hand_per_sku_day": 776.2,
+      "stockout_sku_days": 282,
+      "stockout_share_pct": 3.13,
+      "ending_inventory_total": 49773.0,
+      "total_demand": 475767,
+      "lost_sales_units": 42683
+    },
+    "lgbm@99": {
+      "fill_rate_pct": 93.46,
+      "avg_on_hand_per_sku_day": 938.5,
+      "stockout_sku_days": 188,
+      "stockout_share_pct": 2.09,
+      "ending_inventory_total": 57096.0,
+      "total_demand": 475767,
+      "lost_sales_units": 31128
+    },
+    "oracle": {
+      "fill_rate_pct": 100.0,
+      "avg_on_hand_per_sku_day": 8.1,
+      "stockout_sku_days": 0,
+      "stockout_share_pct": 0.0,
+      "ending_inventory_total": 0.0,
+      "total_demand": 475767,
+      "lost_sales_units": 0
+    }
+  }
+}
